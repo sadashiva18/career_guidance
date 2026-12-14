@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CompassPath Scholarship Portal</title>
+  <meta name="description" content="Administrator dashboard to add, edit, verify, update deadlines and official application links, or remove scholarships." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="CompassPath Home">
+        <span class="brand-mark" aria-hidden="true">CP</span>
+        <span class="brand-text">
+          <strong>CompassPath</strong>
+          <small>Admin Dashboard</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Career Guidance</a>
+        <a href="scholarships.html">Student Scholarship View</a>
+        <a href="admin.html" class="active-link nav-cta">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container admin-hero-row">
+        <div>
+          <span class="eyebrow">Scholarship Management</span>
+          <h1>Scholarship Admin Dashboard</h1>
+          <p class="hero-subtitle">
+            Add new scholarships, edit scheme details, update current-year application deadlines and official application links, or mark records as verified.
+          </p>
+        </div>
+        <button type="button" id="openAddModalBtn" class="btn btn-primary">+ Add New Scholarship</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Summary Metrics -->
+        <div class="admin-stats-grid" id="adminStats">
+          <div class="stat-card">
+            <span class="stat-label">Total Scholarships</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Verified Records</span>
+            <strong id="statVerified">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Verification / Dates</span>
+            <strong id="statUnverified">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Closing Within 14 Days</span>
+            <strong id="statClosingSoon">0</strong>
+          </div>
+        </div>
+
+        <div id="adminAlert" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Admin Filter Bar -->
+        <div class="admin-toolbar">
+          <div class="search-box">
+            <label for="adminSearch" class="sr-only">Search scholarships</label>
+            <input type="search" id="adminSearch" placeholder="Filter records by scholarship name or provider..." />
+          </div>
+          <select id="adminStatusFilter" aria-label="Filter by verification status">
+            <option value="all">All Records</option>
+            <option value="unverified">Pending Verification Only</option>
+            <option value="verified">Verified Only</option>
+          </select>
+        </div>
+
+        <!-- Scholarships Management Table -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Scholarship &amp; Provider</th>
+                <th>Levels &amp; Category</th>
+                <th>Amount</th>
+                <th>Deadlines &amp; Link</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr>
+                <td colspan="6" class="table-empty">Loading scholarships from MongoDB...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CompassPath — Scholarship Admin Portal</strong>
+        <p>Changes made here are validated by the Express API and saved directly to MongoDB.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Career Guidance</a>
+        <a href="scholarships.html">Student Scholarship View</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Add / Edit Scholarship Modal -->
+  <div id="formModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-backdrop" id="formModalBackdrop"></div>
+    <div class="modal-dialog modal-wide">
+      <button class="modal-close" id="formModalClose" aria-label="Close scholarship form">&times;</button>
+      <h2 id="formModalTitle">Add New Scholarship</h2>
+      <form id="scholarshipForm" novalidate>
+        <input type="hidden" id="editingId" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="schName">Scholarship Name *</label>
+            <input type="text" id="schName" required placeholder="e.g., Central Sector Scheme of Scholarships (CSSS)" />
+          </div>
+          <div class="form-group">
+            <label for="schProvider">Scholarship Provider / Organization *</label>
+            <input type="text" id="schProvider" required placeholder="e.g., Ministry of Education, Govt. of India" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="schCategory">Category *</label>
+            <select id="schCategory" required>
+              <option value="">Select category</option>
+              <option value="Merit-Based">Merit-Based</option>
+              <option value="Means / Income-Based">Means / Income-Based</option>
+              <option value="SC / ST / OBC Welfare">SC / ST / OBC Welfare</option>
+              <option value="Minority Welfare">Minority Welfare</option>
+              <option value="Women in STEM">Women in STEM</option>
+              <option value="Specially-Abled">Specially-Abled</option>
+              <option value="Corporate CSR">Corporate CSR</option>
+              <option value="State Government">State Government</option>
+              <option value="General / Portal">General / Portal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="schAmount">Scholarship Amount *</label>
+            <input type="text" id="schAmount" required placeholder="e.g., Rs. 12,000/yr (UG) and Rs. 20,000/yr (PG)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Education Levels * (select all applicable)</label>
+          <div class="checkbox-row" id="schLevelsGroup">
+            <label><input type="checkbox" name="educationLevels" value="10th" /> 10th</label>
+            <label><input type="checkbox" name="educationLevels" value="12th" /> 12th</label>
+            <label><input type="checkbox" name="educationLevels" value="Undergraduate" /> Undergraduate</label>
+            <label><input type="checkbox" name="educationLevels" value="Postgraduate" /> Postgraduate</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="schDescription">Scholarship Description *</label>
+          <textarea id="schDescription" rows="3" required placeholder="Concise overview of the scholarship objective and coverage..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="schEligibility">Eligibility Criteria *</label>
+          <textarea id="schEligibility" rows="3" required placeholder="Academic marks, category, family income limit, course enrollment rules..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="schDocuments">Required Documents * (one per line or comma-separated)</label>
+          <textarea id="schDocuments" rows="3" required placeholder="Aadhaar Card&#10;Previous Mark Sheet&#10;Income Certificate&#10;Bank Passbook"></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="schStartDate">Application Start Date</label>
+            <input type="date" id="schStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="schLastDate">Last Date to Apply</label>
+            <input type="date" id="schLastDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="schDeadlineNote">Deadline Note (optional)</label>
+          <input type="text" id="schDeadlineNote" placeholder="e.g., Check NSP portal for annual opening window" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="schWebsite">Official Application Website *</label>
+            <input type="url" id="schWebsite" required placeholder="https://scholarships.gov.in" />
+          </div>
+          <div class="form-group">
+            <label for="schContact">Contact Information *</label>
+            <input type="text" id="schContact" required placeholder="e.g., Helpline 0120-6619540 | helpdesk@nsp.gov.in" />
+          </div>
+        </div>
+
+        <div class="verification-box">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="schVerified" />
+            <strong>Mark this scholarship record as Verified (official dates &amp; details confirmed)</strong>
+          </label>
+          <div class="form-group" style="margin-top: 0.65rem; margin-bottom: 0;">
+            <label for="schVerificationNotes">Verification Notes</label>
+            <input type="text" id="schVerificationNotes" placeholder="Note what was verified or what still needs confirmation" />
+          </div>
+        </div>
+
+        <div id="formErrors" class="form-error-box hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="saveScholarshipBtn">Save Scholarship</button>
+          <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Deadline & Link Modal -->
+  <div id="deadlineModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="deadlineModalTitle">
+    <div class="modal-backdrop" id="deadlineModalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="deadlineModalClose" aria-label="Close quick update">&times;</button>
+      <h2 id="deadlineModalTitle">Update Deadlines &amp; Official Link</h2>
+      <p id="deadlineTargetName" style="color: var(--ink-muted); margin-top: 0;"></p>
+      <form id="deadlineForm" novalidate>
+        <input type="hidden" id="deadlineEditId" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="quickStartDate">Application Start Date</label>
+            <input type="date" id="quickStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="quickLastDate">Last Date to Apply</label>
+            <input type="date" id="quickLastDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="quickWebsite">Official Application Website *</label>
+          <input type="url" id="quickWebsite" required />
+        </div>
+
+        <div class="form-group">
+          <label for="quickDeadlineNote">Deadline Note</label>
+          <input type="text" id="quickDeadlineNote" />
+        </div>
+
+        <label class="checkbox-inline" style="margin-bottom: 1rem;">
+          <input type="checkbox" id="quickVerified" />
+          <span>Mark record as Verified</span>
+        </label>
+
+        <div id="deadlineErrors" class="form-error-box hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Update Deadline &amp; Link</button>
+          <button type="button" class="btn btn-secondary" id="cancelDeadlineBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

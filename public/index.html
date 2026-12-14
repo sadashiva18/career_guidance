@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompassPath — Career Guidance &amp; Scholarship Portal</title>
+  <meta name="description" content="Comprehensive career guidance and Indian scholarship information portal: academic streams, career roadmaps, interactive career quiz, verified scholarships, and admin management." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="CompassPath Home">
+        <span class="brand-mark" aria-hidden="true">CP</span>
+        <span class="brand-text">
+          <strong>CompassPath</strong>
+          <small>Career &amp; Scholarship Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#streams">Streams</a>
+        <a href="#explorer">Careers</a>
+        <a href="#quiz">Career Quiz</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="admin.html">Admin</a>
+        <a href="#counseling" class="nav-cta">Ask a Counselor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Informed Decisions for Every Stage</span>
+          <h1>Plan Your Career &amp; Discover Verified Indian Scholarships</h1>
+          <p class="hero-subtitle">
+            Explore academic streams after school, compare high-growth career paths, check national &amp; corporate scholarships, and find roles matched to your strengths.
+          </p>
+          <div class="hero-actions">
+            <a href="scholarships.html" class="btn btn-primary">Explore Scholarships</a>
+            <a href="#quiz" class="btn btn-secondary">Take Career Quiz</a>
+            <a href="#explorer" class="btn btn-secondary">Browse Careers</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>14+</dt>
+              <dd>Indian Scholarship Programs</dd>
+            </div>
+            <div>
+              <dt>12+</dt>
+              <dd>Detailed Career Roadmaps</dd>
+            </div>
+            <div>
+              <dt>4</dt>
+              <dd>Core Academic Streams</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card" aria-label="Decision stage quick guide">
+          <h2>Where Are You Right Now?</h2>
+          <p>Jump straight to guidance tailored to your current milestone:</p>
+          <ul class="stage-list">
+            <li>
+              <a href="#streams" data-stage-link="after10">
+                <strong>After 10th Grade</strong>
+                <span>Choosing between Science, Commerce, Humanities, or Vocational tracks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#streams" data-stage-link="after12">
+                <strong>After 12th Grade</strong>
+                <span>Selecting undergraduate degrees, entrance exams, and diplomas</span>
+              </a>
+            </li>
+            <li>
+              <a href="scholarships.html">
+                <strong>Need Financial Aid &amp; Scholarships?</strong>
+                <span>Search NSP, CSSS, AICTE Pragati/Saksham, INSPIRE, Reliance &amp; CSR schemes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#roadmaps">
+                <strong>Career Switchers &amp; Graduates</strong>
+                <span>Reskilling through certifications, portfolios, and readiness guides</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Scholarship Portal Banner -->
+    <section class="section scholarship-highlight">
+      <div class="container">
+        <div class="callout-banner scholarship-banner">
+          <div>
+            <span class="eyebrow eyebrow-light">New · Financial Aid &amp; Schemes</span>
+            <h3>Indian Scholarship Information &amp; Application Hub</h3>
+            <p>
+              Filter 14+ central, state, and CSR scholarships by education level (10th, 12th, UG, PG), category, and provider. Save favourites, check required documents, track deadlines, and apply directly on official portals.
+            </p>
+          </div>
+          <div class="banner-actions">
+            <a href="scholarships.html" class="btn btn-primary">Open Scholarship Portal</a>
+            <a href="admin.html" class="btn btn-secondary">Admin Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Streams & Decision Stages -->
+    <section id="streams" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Academic Pathways</span>
+          <h2>Understanding Streams &amp; Decision Milestones</h2>
+          <p>Choosing a stream should balance your natural aptitude, curiosity, and long-term career flexibility—not just trends.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Academic stream categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="science">Science &amp; STEM</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="commerce">Commerce &amp; Finance</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="arts">Arts &amp; Humanities</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="vocational">Vocational &amp; Emerging</button>
+        </div>
+
+        <div class="tab-panels">
+          <article class="tab-panel active" id="panel-science" role="tabpanel">
+            <div class="panel-grid">
+              <div>
+                <h3>Science &amp; STEM (PCM / PCB / PCMB)</h3>
+                <p>Best suited for students curious about problem-solving, experimentation, technology, healthcare, and quantitative analysis. Keeps the widest range of technical and non-technical degrees open.</p>
+                <ul class="check-list">
+                  <li><strong>PCM (Physics, Chemistry, Math):</strong> Engineering, Computer Science, Architecture, Aviation, Data Science, Defense.</li>
+                  <li><strong>PCB (Physics, Chemistry, Biology):</strong> Medicine (MBBS/BDS), Biotechnology, Pharmacy, Physiotherapy, Nutrition, Genetics.</li>
+                  <li><strong>Flexibility Tip:</strong> Science students can also transition into Management, Law, Design, or Finance later.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h4>Key Preparation Focus</h4>
+                <ul>
+                  <li>Build strong conceptual fundamentals in Class 11–12 rather than rote memorization.</li>
+                  <li>Track major entrance calendars early (JEE, NEET, IISER, CUET, NATA).</li>
+                  <li>Combine theory with coding, lab projects, or science olympiads.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" id="panel-commerce" role="tabpanel">
+            <div class="panel-grid">
+              <div>
+                <h3>Commerce, Business &amp; Finance</h3>
+                <p>Ideal for learners interested in how businesses operate, markets move, money is managed, and organizations scale. Keeping Mathematics opens analytics, actuarial, and quantitative finance tracks.</p>
+                <ul class="check-list">
+                  <li><strong>Core Subjects:</strong> Accountancy, Economics, Business Studies, Mathematics / Applied Math.</li>
+                  <li><strong>Top Directions:</strong> Chartered Accountancy (CA), Investment Banking, Business Analytics, Marketing, Product Management, Entrepreneurship.</li>
+                  <li><strong>High-Impact Degrees:</strong> B.Com (Hons), BBA, BMS, Economics (Hons), Integrated MBA.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h4>Key Preparation Focus</h4>
+                <ul>
+                  <li>Develop spreadsheet modeling, financial literacy, and business communication early.</li>
+                  <li>Explore professional certifications (CA, CFA, CS, ACCA) alongside graduation.</li>
+                  <li>Follow real-world case studies, startups, and economic policy news.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" id="panel-arts" role="tabpanel">
+            <div class="panel-grid">
+              <div>
+                <h3>Arts, Humanities &amp; Social Sciences</h3>
+                <p>Designed for critical thinkers, communicators, creators, and leaders who want to shape culture, policy, law, media, education, or human behavior.</p>
+                <ul class="check-list">
+                  <li><strong>Core Subjects:</strong> Political Science, Psychology, Sociology, History, Literature, Economics, Fine Arts.</li>
+                  <li><strong>Top Directions:</strong> Civil Services, Corporate &amp; Constitutional Law, Clinical/Organizational Psychology, Journalism, UX Research, Public Policy.</li>
+                  <li><strong>High-Impact Degrees:</strong> BA (Hons), Integrated LLB (5-Year), B.Des, Mass Communication, Social Work.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h4>Key Preparation Focus</h4>
+                <ul>
+                  <li>Build writing, debate, research, and portfolio assets (articles, design pieces, projects).</li>
+                  <li>Prepare for law, design, and liberal arts entrances (CLAT, NID/UCEED, CUET).</li>
+                  <li>Pair humanities depth with digital skills like data visualization or UX research.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" id="panel-vocational" role="tabpanel">
+            <div class="panel-grid">
+              <div>
+                <h3>Vocational, Diploma &amp; Skill-First Tracks</h3>
+                <p>Focused on practical mastery, faster entry into the workforce, and hands-on portfolios—ideal for learners who prefer building and doing over purely theoretical study.</p>
+                <ul class="check-list">
+                  <li><strong>Skill Domains:</strong> Web &amp; App Development, Cloud Support, UI/UX Design, Digital Marketing, Culinary Arts, Aviation Hospitality, Mechatronics.</li>
+                  <li><strong>Credentials:</strong> Polytechnic Diplomas, B.Voc degrees, Industry Certifications, Apprenticeships.</li>
+                  <li><strong>Growth Path:</strong> Start earning early, gain real experience, and pursue lateral entry degrees or specialized certifications.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h4>Key Preparation Focus</h4>
+                <ul>
+                  <li>Verify institution accreditation, lab infrastructure, and placement track records.</li>
+                  <li>Maintain a public portfolio (GitHub, Behance, live projects, internships).</li>
+                  <li>Focus on apprenticeships that convert into full-time offers.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Explorer -->
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Career Directory</span>
+          <h2>Explore Career Profiles &amp; Roadmaps</h2>
+          <p>Search by title or filter by domain. Click any career card to view its step-by-step roadmap, education paths, and required skills.</p>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="search-box">
+            <label for="careerSearch" class="sr-only">Search careers</label>
+            <input type="search" id="careerSearch" placeholder="Search careers, skills, or degrees (e.g., Data, Law, UX, Doctor)..." />
+          </div>
+
+          <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filter careers by category">
+            <button class="filter-pill active" data-category="all">All</button>
+            <button class="filter-pill" data-category="Technology">Technology</button>
+            <button class="filter-pill" data-category="Healthcare">Healthcare</button>
+            <button class="filter-pill" data-category="Business &amp; Finance">Business &amp; Finance</button>
+            <button class="filter-pill" data-category="Design &amp; Media">Design &amp; Media</button>
+            <button class="filter-pill" data-category="Law &amp; Public Policy">Law &amp; Public Policy</button>
+          </div>
+        </div>
+
+        <p id="resultsCount" class="results-count" aria-live="polite"></p>
+        <div id="careerGrid" class="career-grid"></div>
+      </div>
+    </section>
+
+    <!-- Career Finder Quiz -->
+    <section id="quiz" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Self-Assessment</span>
+          <h2>Career Interest &amp; Strength Finder</h2>
+          <p>Answer five quick questions about how you like to work and solve problems to see career directions aligned with your profile.</p>
+        </div>
+
+        <div class="quiz-card" id="quizContainer">
+          <form id="careerQuizForm">
+            <div class="quiz-questions">
+              <fieldset class="quiz-question">
+                <legend>1. Which activity sounds most energizing to you?</legend>
+                <label><input type="radio" name="q1" value="tech" required /> Building apps, analyzing data, or solving logical puzzles</label>
+                <label><input type="radio" name="q1" value="health" /> Understanding biology, helping patients, or improving wellbeing</label>
+                <label><input type="radio" name="q1" value="business" /> Planning strategies, managing budgets, or leading teams</label>
+                <label><input type="radio" name="q1" value="creative" /> Designing visuals, crafting stories, or shaping user experiences</label>
+                <label><input type="radio" name="q1" value="policy" /> Debating ethics, researching society, or solving civic issues</label>
+              </fieldset>
+
+              <fieldset class="quiz-question">
+                <legend>2. What kind of work environment do you prefer?</legend>
+                <label><input type="radio" name="q2" value="tech" required /> Quiet focus with computers, labs, or engineering systems</label>
+                <label><input type="radio" name="q2" value="health" /> Hospitals, clinics, research labs, or community care settings</label>
+                <label><input type="radio" name="q2" value="business" /> Fast-paced corporate, startup, or client-facing environments</label>
+                <label><input type="radio" name="q2" value="creative" /> Collaborative studios, media houses, or flexible creative spaces</label>
+                <label><input type="radio" name="q2" value="policy" /> Courts, public institutions, think tanks, or field operations</label>
+              </fieldset>
+
+              <fieldset class="quiz-question">
+                <legend>3. Which skill comes most naturally to you?</legend>
+                <label><input type="radio" name="q3" value="tech" required /> Breaking complex systems into clear step-by-step logic</label>
+                <label><input type="radio" name="q3" value="health" /> Staying calm under pressure with empathy and precision</label>
+                <label><input type="radio" name="q3" value="business" /> Negotiating, organizing resources, and spotting opportunities</label>
+                <label><input type="radio" name="q3" value="creative" /> Visualizing ideas and communicating emotions effectively</label>
+                <label><input type="radio" name="q3" value="policy" /> Persuasive writing, critical reading, and structured argumentation</label>
+              </fieldset>
+
+              <fieldset class="quiz-question">
+                <legend>4. How do you prefer to measure success in your work?</legend>
+                <label><input type="radio" name="q4" value="tech" required /> Something works reliably, scales fast, or predicts accurately</label>
+                <label><input type="radio" name="q4" value="health" /> Directly improving someone's health or scientific knowledge</label>
+                <label><input type="radio" name="q4" value="business" /> Growing revenue, market impact, or organizational efficiency</label>
+                <label><input type="radio" name="q4" value="creative" /> Audience engagement, usability, and original craftsmanship</label>
+                <label><input type="radio" name="q4" value="policy" /> Fair outcomes, stronger institutions, and societal impact</label>
+              </fieldset>
+
+              <fieldset class="quiz-question">
+                <legend>5. What timeline for education and entry fits you best?</legend>
+                <label><input type="radio" name="q5" value="tech" required /> 3–4 year technical degree or skill portfolio + internships</label>
+                <label><input type="radio" name="q5" value="health" /> Willing to invest 4.5–7+ years for deep clinical/scientific mastery</label>
+                <label><input type="radio" name="q5" value="business" /> Undergraduate degree + practical certifications or MBA later</label>
+                <label><input type="radio" name="q5" value="creative" /> Portfolio-driven degree or diploma with hands-on studio projects</label>
+                <label><input type="radio" name="q5" value="policy" /> 5-year integrated degree or competitive exam preparation track</label>
+              </fieldset>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="submit" class="btn btn-primary">See My Career Matches</button>
+              <button type="reset" class="btn btn-secondary" id="resetQuizBtn">Reset Answers</button>
+            </div>
+          </form>
+
+          <div id="quizResult" class="quiz-result hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exams, Skills & Preparation -->
+    <section id="roadmaps" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Actionable Preparation</span>
+          <h2>Entrance Exams, Skill Building &amp; Career Readiness</h2>
+          <p>Degrees open doors, but demonstrable skills, internships, and structured preparation determine how far you go.</p>
+        </div>
+
+        <div class="prep-grid">
+          <article class="prep-card">
+            <h3>Major Entrance Tracks</h3>
+            <ul class="detail-list">
+              <li><strong>Engineering &amp; Tech:</strong> JEE Main/Advanced, BITSAT, state CETs, CUET (CS/IT).</li>
+              <li><strong>Medical &amp; Life Sciences:</strong> NEET-UG, AIIMS/JIPMER allied tracks, IAT (IISER).</li>
+              <li><strong>Management &amp; Commerce:</strong> IPMAT, CUET, CAT / XAT / GMAT (postgraduate), CA Foundation.</li>
+              <li><strong>Law &amp; Design:</strong> CLAT, AILET, LSAT; NID DAT, UCEED, NIFT for design.</li>
+              <li><strong>Public Service &amp; Research:</strong> UPSC CSE, State PSCs, GATE, UGC-NET.</li>
+            </ul>
+          </article>
+
+          <article class="prep-card">
+            <h3>The 4-Pillar Skill Framework</h3>
+            <ul class="detail-list">
+              <li><strong>Core Domain Knowledge:</strong> Master foundational concepts rather than memorizing shortcuts.</li>
+              <li><strong>Digital &amp; Data Fluency:</strong> Learn spreadsheets, basic data interpretation, and AI-assisted workflows responsibly.</li>
+              <li><strong>Communication &amp; Writing:</strong> Practice structured emails, presentations, and active listening.</li>
+              <li><strong>Proof of Work:</strong> Build 2–3 real projects, case studies, volunteer initiatives, or research summaries.</li>
+            </ul>
+          </article>
+
+          <article class="prep-card">
+            <h3>Resume &amp; Interview Checklist</h3>
+            <ul class="detail-list">
+              <li>Keep student/early-career resumes to <strong>1 clean page</strong> with measurable outcomes.</li>
+              <li>Use action verbs + impact metrics (e.g., "Automated report generation, cutting prep time by 40%").</li>
+              <li>Prepare 5 STAR stories (Situation, Task, Action, Result) for behavioral interviews.</li>
+              <li>Research the organization's products, role expectations, and ask thoughtful closing questions.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout-banner">
+          <div>
+            <h3>How to Evaluate Any Career Option Before Committing</h3>
+            <p>Follow the <strong>3-Step Reality Check</strong>: (1) Read 10 real job descriptions for entry-level roles, (2) speak to 2 professionals working in that field for 3+ years, and (3) complete a 2-week mini project or job-shadowing exercise.</p>
+          </div>
+          <a href="#counseling" class="btn btn-primary">Request Guidance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Counseling Form -->
+    <section id="counseling" class="section section-alt">
+      <div class="container counseling-grid">
+        <div>
+          <span class="eyebrow">Common Questions</span>
+          <h2>Frequently Asked Career Questions</h2>
+
+          <div class="faq-list">
+            <details open>
+              <summary>What if I am confused between two completely different fields?</summary>
+              <p>Keep your immediate choice broader rather than hyper-specialized, and test both options through short projects, online introductory courses, or informational interviews before committing to a multi-year specialization.</p>
+            </details>
+            <details>
+              <summary>Do marks alone guarantee a successful career?</summary>
+              <p>Strong academics help clear initial cutoffs and scholarships, but long-term career growth depends heavily on applied skills, adaptability, problem-solving, internships, and professional relationships.</p>
+            </details>
+            <details>
+              <summary>Can I switch careers after completing a degree in another field?</summary>
+              <p>Yes. Many professionals transition across fields—such as engineers moving into product management or finance, or humanities graduates entering UX research, law, or digital strategy—by building bridge skills and targeted portfolios.</p>
+            </details>
+            <details>
+              <summary>How early should I start exploring scholarships and financial aid?</summary>
+              <p>At least 9–12 months before admission deadlines. Track central portals like NSP, state DBT portals, and CSR scholarships alongside entrance preparation.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Request Personalized Guidance Plan</h3>
+          <p>Fill out your current stage and interests to generate a tailored starter checklist.</p>
+          <form id="guidanceForm" novalidate>
+            <div class="form-group">
+              <label for="studentName">Full Name</label>
+              <input type="text" id="studentName" name="studentName" placeholder="e.g., Aarav Sharma" required />
+            </div>
+
+            <div class="form-group">
+              <label for="studentStage">Current Stage</label>
+              <select id="studentStage" name="studentStage" required>
+                <option value="">Select your stage</option>
+                <option value="Class 9-10">Class 9–10 (Stream Selection)</option>
+                <option value="Class 11-12">Class 11–12 (College &amp; Entrance)</option>
+                <option value="Undergraduate">Undergraduate Student</option>
+                <option value="Graduate / Career Switch">Graduate / Career Switcher</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="interestArea">Primary Area of Interest</label>
+              <select id="interestArea" name="interestArea" required>
+                <option value="">Select an area</option>
+                <option value="Technology">Technology &amp; Data</option>
+                <option value="Healthcare">Healthcare &amp; Life Sciences</option>
+                <option value="Business &amp; Finance">Business, Finance &amp; Management</option>
+                <option value="Design &amp; Media">Design, Media &amp; Communication</option>
+                <option value="Law &amp; Public Policy">Law &amp; Public Service</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="studentQuestion">Your Top Question or Goal</label>
+              <textarea id="studentQuestion" name="studentQuestion" rows="3" placeholder="e.g., Comparing B.Tech CS vs Data Science, or preparing a portfolio..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Generate Action Checklist</button>
+          </form>
+          <div id="guidanceConfirmation" class="guidance-confirmation hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CompassPath — Career &amp; Scholarship Portal</strong>
+        <p>Structured career guidance and verified Indian scholarship information covering streams, job roadmaps, financial aid, and readiness skills.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Career Guidance</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="#quiz">Career Quiz</a>
+      </div>
+      <p class="footer-note">Note: Always verify current-year scholarship dates, eligibility, and admission rules on official government or provider portals before applying.</p>
+    </div>
+  </footer>
+
+  <!-- Career Detail Modal -->
+  <div id="careerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close career roadmap">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
